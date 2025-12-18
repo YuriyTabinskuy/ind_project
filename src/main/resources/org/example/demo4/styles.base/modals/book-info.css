@@ -1,0 +1,187 @@
+/* style/modals/book-info.css */
+
+/* --- Card (Модальне вікно) --- */
+.book_info_card {
+    -fx-padding: 40px 24px 40px 24px;
+    -fx-max-width: 335px;
+    -fx-background-color: -fx-backdrop-color;
+    -fx-background-radius: 18px;
+    -fx-border-color: -fx-main-text-color;
+    -fx-border-width: 2px;
+    -fx-max-height: 80vh;
+    /* margin-top: 60px; (Використовуйте AnchorPane/StackPane логіку) */
+
+    /* overflow-y: scroll; (Використовуйте ScrollPane в FXML) */
+}
+
+/* Адаптація для планшета/десктопу */
+.book_info_card-tablet {
+    -fx-pref-width: 579px;
+    -fx-padding: 40px;
+    -fx-max-width: 579px;
+    -fx-max-height: 90vh; /* Збільшимо трохи */
+}
+
+/* --- Контейнер зображення та автора (для 768px+) --- */
+.info_img-author_container-tablet {
+    -fx-alignment: TOP_LEFT;
+    -fx-spacing: 24px; /* gap: 24px */
+    -fx-margin-bottom: 40px;
+}
+
+/* --- Зображення книги --- */
+.book-info-img-wrap {
+    -fx-margin-bottom: 14px;
+    -fx-pref-width: 100%;
+    -fx-max-height: 408px;
+    -fx-border-color: -fx-subtitle-color;
+    -fx-border-width: 1px;
+    -fx-background-radius: 8px;
+    /* overflow: hidden; (Використовуйте Clip в JavaFX) */
+}
+.book-info-img-wrap-tablet {
+    -fx-min-width: 192px;
+    -fx-pref-width: 192px;
+    -fx-pref-height: 281px;
+    -fx-margin-bottom: 0;
+}
+.book_info_img {
+    /* object-fit: cover; */
+    -fx-fit-to-height: true;
+    -fx-fit-to-width: true;
+}
+
+/* --- Текстові елементи --- */
+.book_info_name {
+    -fx-margin-bottom: 4px;
+    -fx-font-size: 16px;
+    -fx-text-fill: -fx-main-text-color;
+}
+.book_info_name-tablet {
+    -fx-font-size: 24px;
+    -fx-margin-bottom: 8px;
+}
+
+.book_info_author {
+    -fx-margin-bottom: 18px;
+    -fx-font-style: ITALIC;
+    -fx-font-weight: NORMAL;
+    -fx-font-size: 12px;
+    -fx-text-fill: -fx-subtitle-color;
+}
+.book_info_author-tablet {
+    -fx-margin-bottom: 20px;
+    -fx-font-size: 14px;
+}
+
+.book_info_description {
+    -fx-margin-bottom: 14px;
+    -fx-font-weight: NORMAL;
+    -fx-font-size: 14px;
+    -fx-text-fill: -fx-main-text-color;
+    /* white-space: pre-wrap; */
+}
+.book_info_description-tablet {
+    -fx-margin-bottom: 20px;
+}
+
+/* --- Логотипи магазинів --- */
+.info-logo-container {
+    -fx-alignment: CENTER_LEFT;
+    -fx-spacing: 20px;
+    -fx-margin-bottom: 40px;
+}
+.info-logo-container-tablet {
+    -fx-margin-bottom: 0;
+}
+
+.book-store-link {
+    -fx-cursor: HAND;
+    /* transition: transform $transition; (Використовуйте ScaleTransition в Java) */
+}
+.book-store-link:hover,
+.book-store-link:focused {
+    -fx-scale-x: 1.15;
+    -fx-scale-y: 1.15;
+}
+
+/* Ефекти для логотипів (потребують JavaFX Effects) */
+.store-info-book {
+    -fx-effect: color-adjust(hue=0.0, saturation=-1.0, brightness=0.0, contrast=0.0); /* імітація grayscale(1) */
+}
+.book-store-link:hover .store-info-book,
+.book-store-link:focused .store-info-book {
+    -fx-effect: null; /* Потрібна логіка інверсії в Java */
+}
+/* Amazon (потрібна спеціальна фільтрація в Java, тут залишаємо статичний колір) */
+.amazon-logo {
+    -fx-fill: -fx-amazon-color;
+}
+
+
+/* --- Кнопка Add/Remove --- */
+.btn-book-info {
+    -fx-pref-width: 211px; /* min-width */
+    -fx-pref-height: 46px; /* min-height */
+    -fx-padding: 12px 18px;
+    -fx-font-weight: BOLD;
+    -fx-font-size: 14px;
+    -fx-text-transform: UPPERCASE;
+    -fx-text-fill: -fx-main-text-color;
+    -fx-background-color: transparent;
+    -fx-border-color: -fx-accent-color;
+    -fx-border-width: 2px;
+    -fx-background-radius: 40px;
+    -fx-cursor: HAND;
+    -fx-alignment: CENTER;
+}
+.btn-book-info-tablet {
+    -fx-pref-width: 499px;
+    -fx-pref-height: 64px;
+    -fx-padding: 20px 100px;
+}
+
+.btn-book-info:hover,
+.btn-book-info:focused {
+    -fx-text-fill: white;
+    -fx-background-color: -fx-accent-color;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.15), 18, 0.0, 0, 4);
+}
+
+.btn-book-add__to_list {
+    -fx-pref-width: 215px;
+}
+.btn-book-remove_from_list {
+    -fx-pref-width: 279px;
+}
+
+.book-infoBtn-explanation {
+    -fx-margin-top: 8px;
+    -fx-font-weight: NORMAL;
+    -fx-font-size: 10px;
+    -fx-text-fill: -fx-congrats-text-color;
+    -fx-alignment: CENTER;
+}
+.book-infoBtn-explanation-tablet {
+    -fx-font-size: 12px;
+}
+
+/* --- Кнопка закриття модального вікна --- */
+.modal-info-close {
+    /* position: absolute; (Використовуйте AnchorPane.topAnchor/rightAnchor) */
+    -fx-cursor: HAND;
+    -fx-background-color: transparent;
+}
+.info-modal-close-icon {
+    -fx-stroke: -fx-main-text-color;
+    -fx-pref-width: 24px;
+    -fx-pref-height: 24px;
+}
+.info-modal-close-icon-tablet {
+    -fx-pref-width: 28px;
+    -fx-pref-height: 28px;
+}
+.modal-info-close:hover .info-modal-close-icon,
+.modal-info-close:focused .info-modal-close-icon {
+    -fx-stroke: -fx-accent-text-color;
+}

@@ -1,0 +1,196 @@
+/* style/modals/auth.css */
+
+/* --- Mixin для тексту (адаптований) --- */
+/*
+  @mixin content-text($fsize: 16px, $fw: 700, $lh: 18px, $lspace: -0.16px)
+  Визначаємо статичні розміри для мобільної та десктопної версій.
+*/
+
+.content-text-mobile {
+    -fx-font-size: 16px;
+    -fx-font-weight: BOLD; /* 700 */
+    -fx-letter-spacing: -0.16px;
+}
+.content-text-tablet {
+    -fx-font-size: 18px;
+    -fx-font-weight: BOLD;
+    -fx-letter-spacing: -0.18px;
+}
+
+/* --- Backdrop (Фон) --- */
+.backdrop {
+    /* position: absolute; top: 0; left: 0; (StackPane/AnchorPane на всю сцену) */
+    -fx-pref-width: 100%;
+    -fx-pref-height: 100%;
+    -fx-background-color: -fx-accent-color; /* $main-accent-color */
+    /* z-index: 10000; (Використовуйте порядок вузлів у StackPane/AnchorPane) */
+}
+
+/* --- Form Box (Контейнер форми) --- */
+/* Розміри та позиціонування (Мобільний) */
+.form-box {
+    -fx-pref-width: 335px;
+    -fx-pref-height: 384px;
+    -fx-padding: 40px 20px;
+    -fx-background-radius: 18px;
+    -fx-font-family: 'DM Sans';
+
+    /* Центрування: використовуйте StackPane.alignment=CENTER */
+}
+
+/* Розміри та позиціонування (Планшет/Десктоп) */
+.form-box-tablet {
+    -fx-pref-width: 579px;
+    -fx-pref-height: 516px;
+    -fx-padding: 80px 40px;
+}
+
+/* --- Теми --- */
+
+.form-box-dark {
+    -fx-background-color: -fx-modal-outline;
+    -fx-border-color: -fx-black-accent-color;
+    -fx-border-width: 2px;
+}
+
+.form-box-light {
+    -fx-background-color: -fx-bg-color;
+    -fx-border-color: -fx-card-color;
+    -fx-border-width: 2px;
+}
+
+/* --- Поля вводу (Input/TextField/PasswordField) --- */
+.auth-input {
+    -fx-pref-height: 50px;
+    -fx-pref-width: 100%;
+    -fx-padding: 16px 24px;
+    -fx-background-radius: 40px;
+    -fx-text-fill: -fx-modal-outline;
+    -fx-text-transform: UPPERCASE;
+    -fx-font-family: 'DM Sans';
+    -fx-font-weight: BOLD; /* Використовуємо content-text-mobile */
+}
+
+.auth-input:hover {
+    -fx-border-color: -fx-accent-color;
+    -fx-border-width: 2px;
+}
+
+/* Стилі для Dark Theme Input */
+.form-box-dark .auth-input {
+    -fx-background-color: inherit;
+    -fx-border-color: -fx-modal-outline;
+    -fx-border-width: 2px;
+    -fx-text-fill: -fx-modal-outline;
+}
+.form-box-dark .auth-input:hover {
+    -fx-border-color: -fx-accent-color;
+}
+
+/* Стилі для Light Theme Input */
+.form-box-light .auth-input {
+    -fx-background-color: inherit;
+    -fx-border-color: -fx-modal-outline;
+    -fx-border-width: 2px;
+    -fx-text-fill: -fx-modal-outline;
+}
+.form-box-light .auth-input:hover {
+    -fx-border-color: -fx-accent-color;
+}
+
+/* --- Обгортки для полів (Wrapper for icon) --- */
+.email-wrap, .password-wrap {
+    /* position: relative; (Замінюється на StackPane або HBox в FXML) */
+    -fx-margin-top: 24px;
+    -fx-margin-bottom: 24px;
+}
+.email-wrap-icon, .password-wrap-icon {
+    /* position: absolute; (Використовуйте AnchorPane/StackPane/HBox в FXML) */
+    -fx-translate-y: 16px;
+    -fx-translate-x: -24px;
+}
+.email-wrap:hover .email-wrap-icon,
+.password-wrap:hover .password-wrap-icon {
+    -fx-stroke: -fx-accent-color;
+}
+
+/* --- Кнопка автентифікації --- */
+.auth-button {
+    -fx-cursor: HAND;
+    -fx-pref-width: 100%;
+    -fx-pref-height: 50px;
+    -fx-padding: 0;
+    -fx-margin-bottom: 14px;
+    -fx-border-width: 0;
+    -fx-background-radius: 40px;
+    -fx-text-transform: UPPERCASE;
+
+    /* Типографіка mobile */
+    -fx-font-size: 16px;
+    -fx-font-weight: BOLD;
+}
+/* Типографіка tablet */
+.auth-button-tablet {
+    -fx-pref-height: 64px;
+    -fx-margin-bottom: 20px;
+    -fx-font-size: 18px;
+}
+
+.form-box-dark .auth-button {
+    -fx-background-color: -fx-modal-outline;
+    -fx-text-fill: -fx-modal-outline;
+}
+.form-box-light .auth-button {
+    -fx-background-color: -fx-modal-outline;
+    -fx-text-fill: -fx-bg-color;
+}
+
+.auth-button:hover {
+    -fx-background-color: -fx-accent-color;
+    -fx-text-fill: white; /* Для обох тем */
+}
+
+/* --- Посилання (Sign up/Sign in) --- */
+.auth-ref {
+    /* Це посилання (Label/Hyperlink) */
+    -fx-text-transform: UPPERCASE;
+    -fx-text-fill: -fx-sign-refs; /* Light/Dark кольори задаються класом форми */
+    -fx-text-decoration: none;
+    -fx-font-size: 16px;
+    -fx-font-weight: BOLD;
+}
+
+.auth-ref-tablet {
+    -fx-font-size: 18px;
+}
+
+.auth-ref:hover, .auth-ref:focused {
+    -fx-text-fill: -fx-accent-color;
+}
+.auth-ref.active {
+    -fx-text-fill: -fx-accent-color;
+    -fx-text-decoration: underline;
+}
+
+.form-box-dark .auth-ref {
+    -fx-text-fill: rgba(246, 246, 246, 0.5);
+}
+.form-box-light .auth-ref {
+    -fx-text-fill: -fx-sign-refs;
+}
+
+/* --- Кнопка закриття (Close Button) --- */
+.close-btn {
+    /* position: absolute; (Використовуйте AnchorPane.topAnchor/rightAnchor) */
+    -fx-pref-width: 20px;
+    -fx-pref-height: 20px;
+    -fx-cursor: HAND;
+    -fx-stroke: -fx-modal-outline; /* Дефолтний колір */
+}
+.close-btn-tablet {
+    -fx-pref-width: 28px;
+    -fx-pref-height: 28px;
+}
+.close-btn:hover {
+    -fx-stroke: -fx-accent-color;
+}

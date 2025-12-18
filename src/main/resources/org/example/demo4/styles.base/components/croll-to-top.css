@@ -1,0 +1,34 @@
+/* style/components/scroll-to-top.css */
+
+.scroll-up__btn-hidden {
+    -fx-opacity: 0;
+    -fx-visibility: HIDDEN;
+}
+
+.scroll-up__btn {
+    -fx-pref-width: 54px;
+    -fx-pref-height: 54px;
+    -fx-padding: 0;
+    -fx-cursor: HAND;
+
+    /* position: fixed; right: 30px; bottom: 30px; (Для JavaFX: AnchorPane.rightAnchor/bottomAnchor) */
+    -fx-background-color: -fx-accent-color; /* $main-accent-color */
+    -fx-background-radius: 50%;
+    -fx-border-color: transparent;
+
+    /* outline: 5px rgba(79, 46, 232, 0.3) solid; */
+    -fx-effect: dropshadow(gaussian, rgba(79, 46, 232, 0.3), 10, 0.5, 0, 0);
+
+    /* transition: transform $transition; (Використовуйте ScaleTransition у Java) */
+}
+
+.scroll-up__btn:hover,
+.scroll-up__btn:focused {
+    -fx-scale-x: 1.1;
+    -fx-scale-y: 1.1;
+    /* Анімація переходу (transform) повинна бути в Java */
+}
+
+.scroll-up__img {
+    -fx-fill: white; /* $white */
+}

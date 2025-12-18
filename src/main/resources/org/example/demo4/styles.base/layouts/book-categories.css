@@ -1,0 +1,209 @@
+/* style/layouts/book-categories.css */
+
+/* --- Секція категорій (бічна панель) --- */
+.categories {
+    -fx-max-width: 335px; /* Мобільний max-width */
+    -fx-pref-height: 228px;
+    -fx-margin-top: 40px;
+    -fx-margin-bottom: 40px;
+    /* overflow-y: scroll; (Використовуйте ScrollPane в FXML) */
+}
+
+/* Скролбар (JavaFX CSS має обмежену підтримку, але спробуємо) */
+.categories .scroll-bar:vertical {
+    -fx-pref-width: 8px;
+    -fx-background-color: transparent; /* var(--backdrop) */
+}
+.categories .scroll-bar:vertical .thumb {
+    -fx-background-color: #e0e0e0;
+    -fx-background-radius: 12px;
+}
+
+/* Заголовок "Categories" */
+.title-categories {
+    -fx-font-family: 'DM Sans';
+    -fx-font-weight: BOLD;
+    -fx-font-size: 16px;
+    -fx-line-height: 1.13;
+    -fx-text-fill: -fx-accent-color;
+    -fx-max-width: 325px;
+    -fx-pref-height: 40px;
+    -fx-background-color: transparent; /* background-color: var(--backdrop) */
+}
+
+/* Стилі для активної/фокусної категорії */
+.categories-title-after-focus {
+    -fx-text-fill: -fx-secondary-text-color;
+    -fx-text-transform: NONE; /* lowercase */
+    -fx-font-weight: NORMAL;
+    -fx-font-size: 16px;
+}
+.categories-title-span-after-focus {
+    -fx-text-transform: NONE;
+}
+
+/* Стилі для Hover/Active */
+.categories-title-after-focus:hover,
+.categories-title-after-focus:focused {
+    -fx-text-fill: -fx-accent-color;
+    -fx-text-transform: UPPERCASE;
+    -fx-font-weight: BOLD;
+    -fx-line-height: 1.13;
+}
+
+/* Загальні стилі для елементів списку */
+.list-js {
+    -fx-font-family: 'DM Sans';
+    -fx-font-weight: NORMAL;
+    -fx-font-size: 16px;
+    -fx-line-height: 1.13;
+    -fx-text-fill: -fx-secondary-text-color;
+    -fx-margin-bottom: 24px;
+    -fx-pref-height: 18px;
+}
+
+.categories-span-js-focus {
+    -fx-text-fill: -fx-accent-color;
+    -fx-text-transform: UPPERCASE;
+    -fx-font-weight: BOLD;
+    -fx-font-size: 16px; /* Адаптовано, оскільки 4.3vw не підтримується */
+}
+
+.categories-span-js:hover,
+.categories-span-js:focused {
+    -fx-text-fill: -fx-accent-color;
+    -fx-text-transform: UPPERCASE;
+    -fx-font-weight: BOLD;
+    -fx-font-size: 16px;
+}
+
+/* --- Секція Топ-книг --- */
+.top-books {
+    -fx-padding: 40px 0 80px 0;
+    -fx-pref-width: 345px; /* За замовчуванням */
+}
+.top-books-tablet {
+    -fx-padding: 100px 0 100px 0;
+    -fx-pref-width: 704px;
+}
+.top-books-desktop {
+    -fx-padding: 40px 0 72px 0;
+    -fx-pref-width: 996px;
+}
+
+.top-books-title {
+    -fx-text-fill: -fx-main-text-color;
+    -fx-font-size: 32px;
+    -fx-font-weight: BOLD;
+    -fx-line-height: 1.08;
+    -fx-letter-spacing: -1.92px;
+    -fx-margin-bottom: 40px;
+}
+
+.top-books-title-span {
+    -fx-fill: -fx-accent-text-color; /* Припускаємо, що це змінна */
+}
+
+.top-books-list {
+    -fx-orientation: VERTICAL;
+    -fx-spacing: 40px;
+}
+
+.top-books-category-title {
+    -fx-text-fill: -fx-subtitle-color;
+    -fx-font-size: 14px;
+    -fx-font-weight: NORMAL;
+    -fx-line-height: 1.28;
+    -fx-letter-spacing: 0.42px;
+    -fx-text-transform: UPPERCASE;
+    -fx-margin-bottom: 18px;
+}
+
+.books-list {
+    /* flex-flow: row wrap; (Використовуйте FlowPane або TilePane) */
+    -fx-orientation: VERTICAL;
+    -fx-spacing: 40px; /* gap: 40px */
+    -fx-alignment: CENTER;
+    -fx-margin-bottom: 8px;
+}
+
+/* Книжки у сітці (мобільний) */
+.book-image {
+    -fx-max-width: 335px;
+    -fx-pref-height: 485px;
+    /* object-fit: fill; */
+}
+/* Книжки у сітці (планшет) */
+.books-list-tablet {
+    -fx-orientation: HORIZONTAL;
+    -fx-hgap: 25px; /* column-gap */
+    -fx-vgap: 40px; /* row-gap */
+    -fx-margin-bottom: 20px;
+}
+.book-image-tablet {
+    -fx-pref-width: 218px;
+    -fx-pref-height: 316px;
+}
+/* Книжки у сітці (десктоп) */
+.books-list-desktop {
+    -fx-hgap: 24px;
+    -fx-vgap: 40px;
+    -fx-margin-bottom: 32px;
+}
+.book-image-desktop {
+    -fx-pref-width: 180px;
+    -fx-pref-height: 256px;
+}
+
+/* Метадані книги */
+.book-title-meta {
+    -fx-text-fill: -fx-main-text-color;
+    -fx-font-size: 16px;
+    -fx-font-weight: BOLD;
+    -fx-line-height: 1.12;
+    -fx-letter-spacing: -0.64px;
+    -fx-text-transform: UPPERCASE;
+    -fx-max-width: 180px;
+    -fx-margin-bottom: 4px;
+    /* white-space/overflow/text-overflow - потребують Java-коду для обрізання */
+}
+
+.book-author-meta {
+    -fx-text-fill: -fx-subtitle-color;
+    -fx-font-size: 12px;
+    -fx-font-style: ITALIC;
+    -fx-font-weight: NORMAL;
+    -fx-line-height: 1.16;
+    -fx-letter-spacing: -0.48px;
+    -fx-max-width: 180px;
+}
+
+.book-thumb {
+    -fx-background-radius: 8px;
+    -fx-margin-bottom: 14px;
+    /* overflow: hidden; (вимагає Clip/Java-коду) */
+}
+
+/* Кнопка "See More" */
+.top-book-button {
+    -fx-margin-left: AUTO;
+    -fx-padding: 14px 28px;
+    -fx-border-radius: 40px;
+    -fx-border-color: #4f2ee8;
+    -fx-border-width: 2px;
+    -fx-text-fill: -fx-main-text-color;
+    -fx-background-color: -fx-backdrop-color;
+    -fx-font-size: 14px;
+    -fx-font-weight: BOLD;
+    -fx-line-height: 1.28;
+    -fx-letter-spacing: -0.14px;
+    -fx-text-transform: UPPERCASE;
+    -fx-margin-bottom: 8px;
+}
+
+.top-book-button:hover,
+.top-book-button:focused {
+    -fx-text-fill: white;
+    -fx-background-color: #4f2ee8;
+    /* transition: color $transition; (Використовуйте Java Transition або просту зміну) */
+}

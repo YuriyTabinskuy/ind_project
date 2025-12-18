@@ -1,0 +1,18 @@
+/* style/utils/fonts.css */
+/* Шрифти DM Sans припускаються доступними в JavaFX за назвою */
+
+.font-dm-sans {
+    -fx-font-family: 'DM Sans';
+}
+
+.font-weight-regular {
+    -fx-font-weight: NORMAL; /* 400 */
+}
+
+.font-weight-medium {
+    -fx-font-weight: 700; /* 500 */
+}
+
+.font-weight-bold {
+    -fx-font-weight: BOLD; /* 700 */
+}

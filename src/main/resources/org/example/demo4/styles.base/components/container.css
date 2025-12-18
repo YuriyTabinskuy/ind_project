@@ -1,0 +1,49 @@
+/* style/components/container.css */
+
+/* --- Загальний контейнер (мобільний/дефолтний) --- */
+.container {
+    -fx-padding: 0 20px 0 20px; /* padding-left: 20px; padding-right: 20px; */
+    /* width: 100%; - не потрібно в JavaFX */
+}
+
+/* --- Контейнер для лодера (вимагає логіки центрування) --- */
+.container-loader {
+    /* Для JavaFX: використовуйте AnchorPane або StackPane для центрування */
+    /* width: 320px-375px; */
+    -fx-padding: 0 20px 0 20px;
+    -fx-max-width: 375px;
+    /* margin-left: auto; margin-right: auto; - робиться за допомогою alignment у батьківському контейнері */
+}
+
+/* --- Спеціальний контейнер для Homepage --- */
+.container-home-page {
+    /* display: flex; (HBox або BorderPane) */
+    -fx-alignment: TOP_LEFT;
+}
+
+/* --- Контейнер для Support/Categories (Десктоп 1440px) --- */
+.support-categories-container-desktop {
+    /* Це імітація 1440px логіки для VBox */
+    -fx-orientation: VERTICAL; /* flex-direction: column; */
+    -fx-alignment: TOP_LEFT;
+    -fx-spacing: 86px; /* gap: 86px; */
+    -fx-padding: 40px 0 0 0; /* margin-top: 40px; */
+}
+
+/* --- СТИЛІ АДАПТИВНОСТІ (768px+ та 1440px+) --- */
+/*
+  Щоб імітувати медіа-запити в JavaFX, вам потрібно додавати/видаляти ці класи
+  через Java-код, коли вимірюється розмір вікна.
+  Наприклад: if (width > 768) { container.getStyleClass().add("container-tablet"); }
+*/
+
+.container-tablet {
+    -fx-padding: 0 32px 0 32px;
+    -fx-max-width: 768px;
+}
+
+.container-desktop {
+    -fx-padding: 0 24px 0 24px;
+    -fx-max-width: 1440px;
+    -fx-pref-width: 1440px;
+}

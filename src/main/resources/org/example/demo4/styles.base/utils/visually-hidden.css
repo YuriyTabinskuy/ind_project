@@ -1,0 +1,15 @@
+/* style/utils/visually-hidden.css */
+
+.visually-hidden {
+    /* У JavaFX ми використовуємо властивості, які приховують елемент від рендерингу,
+       але залишають його доступним для скрінрідера (якщо це можливо) */
+
+    /* Найпростіша імітація clip-path / overflow: hidden; */
+    -fx-max-width: 1px;
+    -fx-max-height: 1px;
+    -fx-opacity: 0.0; /* Приховує візуально */
+    /* Або використовувати -fx-managed: false; і змінити позицію, але це складно.
+       Простої комбінації max-size та opacity достатньо для більшості випадків. */
+    -fx-padding: 0;
+    -fx-margin: 0;
+}

@@ -1,0 +1,31 @@
+/* style/base/common.css */
+
+/* Стилі для контейнерів, що імітують ul/li */
+.list-container {
+    -fx-padding: 0;
+    -fx-margin: 0;
+}
+
+/* Стилі для заголовків та абзаців */
+.h1, .h2, .h3, .h4, .h5, .h6, .p {
+    -fx-margin: 0;
+}
+
+/* Стилі для зображень */
+.image-view {
+    -fx-max-width: 100%;
+    -fx-fit-to-height: true;
+}
+
+/* Стилі для посилань (Hyperlink або Label/Button з класом) */
+.link, .header__nav-link, .header__modal-menu-link {
+    -fx-text-fill: inherit;
+    -fx-text-decoration: none;
+}
+
+/* Стилі для всіх кнопок */
+.button {
+    -fx-cursor: HAND;
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}

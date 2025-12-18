@@ -1,0 +1,83 @@
+/* style/layouts/support.css */
+
+.support-container {
+    -fx-border-radius: 16px;
+    -fx-padding: 24px 40px 20px 40px;
+    -fx-pref-width: 335px; /* Мобільний */
+    -fx-pref-height: 352px;
+
+    /* Складний градієнт: це потрібно адаптувати до JavaFX! */
+    -fx-background-color: -fx-dark-color; /* Базовий колір */
+    -fx-background-radius: 16px;
+    -fx-effect: dropshadow(gaussian, rgba(245, 245, 247, 0.1), 10, 0.0, 0, 0);
+}
+.support-container-hight {
+    -fx-pref-height: 400px;
+}
+.support-container-tablet {
+    -fx-pref-height: 474px;
+}
+.support-container-desktop {
+    -fx-pref-width: 356px;
+}
+
+.support-title {
+    -fx-text-fill: white;
+    -fx-font-size: 24px;
+    -fx-font-weight: BOLD;
+    -fx-line-height: 1.16;
+    -fx-margin-bottom: 40px;
+}
+
+.support-item {
+    -fx-margin-bottom: 20px;
+    -fx-alignment: CENTER_LEFT;
+}
+.last-of-mobile {
+    -fx-margin-bottom: 16px;
+}
+
+.support-button {
+    -fx-pref-width: 32px;
+    -fx-pref-height: 32px;
+    -fx-background-color: white; /* $white */
+    -fx-background-radius: 50%;
+    -fx-border-color: transparent;
+    -fx-cursor: HAND;
+    -fx-margin-left: AUTO;
+    -fx-margin-right: AUTO;
+    /* transition: background-color $transition; */
+}
+.support-button:hover,
+.support-button:focused {
+    -fx-background-color: -fx-accent-color; /* $main-accent-color */
+}
+
+.support-icons {
+    -fx-pref-width: 20px;
+    -fx-pref-height: 20px;
+    -fx-fill: -fx-accent-color; /* $main-accent-color */
+    /* transition: fill $transition; */
+}
+.support-button:hover .support-icons,
+.support-button:focused .support-icons {
+    -fx-fill: white;
+}
+
+.support-button-rotate {
+    -fx-rotate: 180;
+}
+
+.support-number {
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: NORMAL;
+    -fx-line-height: 1.28;
+    -fx-margin-right: 16px;
+    -fx-alignment: CENTER;
+}
+
+/* united24-img та filter: brightness(0) invert(1) для SVG/PNG - вимагають Java-коду */
+.united24-img {
+    -fx-pref-width: 120px;
+}

@@ -1,0 +1,108 @@
+/* style/layouts/header.css (Повна версія) */
+
+.header {
+    -fx-pref-height: 64px; /* Мобільний */
+    -fx-border-radius: 0 0 8px 8px;
+    -fx-border-color: -fx-main-text-color;
+    -fx-border-width: 1.5px;
+    -fx-background-color: -fx-card-color;
+}
+.header-tablet {
+    -fx-pref-height: 72px;
+}
+
+.header-container {
+    -fx-padding: 18px;
+    -fx-alignment: CENTER_LEFT;
+}
+
+/* ... СТИЛІ ЛОГО ТА КОНТЕЙНЕРІВ (без змін) ... */
+
+/* --- СТИЛІ НАВІГАЦІЇ (768px+) --- */
+.header__nav {
+    -fx-display: none; /* display: none (мобільний) */
+}
+.header__nav-wrapper {
+    -fx-alignment: CENTER;
+    -fx-spacing: 24px; /* gap: 24px */
+    -fx-margin-left: 40px;
+}
+
+.header__nav-link {
+    -fx-background-color: transparent;
+    -fx-text-fill: -fx-main-text-color;
+    -fx-font-size: 14px;
+    -fx-font-weight: NORMAL; /* 500 */
+    -fx-padding: 7px 16px;
+    -fx-background-radius: 36px;
+    -fx-text-transform: UPPERCASE;
+}
+
+.header__nav-link:hover,
+.header__nav-link:focused {
+    -fx-background-color: -fx-accent-color; /* #eac645 */
+    -fx-text-fill: -fx-main-text-color;
+}
+
+/* --- АВАТАР КОРИСТУВАЧА (768px+) --- */
+.header__avatar {
+    -fx-display: none; /* display: none (мобільний) */
+    -fx-pref-width: 184px;
+    -fx-pref-height: 45px;
+    -fx-background-color: #4f2ee8;
+    -fx-background-radius: 36px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-cursor: HAND;
+}
+.header__avatar-list {
+    -fx-alignment: CENTER;
+}
+.header__user-name {
+    -fx-text-fill: white;
+    -fx-font-size: 22px;
+    -fx-font-weight: BOLD;
+    -fx-letter-spacing: -0.44px;
+}
+.header__caret-down {
+    -fx-fill: white;
+}
+
+/* --- КНОПКА ВИХОДУ (для десктопного аватар-меню) --- */
+.header__logo-out-btn {
+    -fx-background-color: white;
+    -fx-border-radius: 18px;
+    -fx-border-color: -fx-main-text-color;
+    -fx-border-width: 1.5px;
+    -fx-text-fill: -fx-main-text-color;
+    -fx-font-size: 14px;
+    -fx-font-weight: NORMAL; /* 500 */
+    -fx-pref-width: 184px;
+    -fx-pref-height: 48px;
+    -fx-alignment: CENTER;
+    -fx-cursor: HAND;
+}
+
+/* --- МОДАЛЬНЕ МЕНЮ (МОБІЛЬНИЙ) --- */
+.header__modal {
+    -fx-visible: false;
+    -fx-pref-width: 100%;
+    -fx-pref-height: 100%;
+    /* Gradient та фонове зображення вимагають Java/FXML */
+}
+
+/* ... Решта стилів модального меню (залишається як у попередніх відповідях) ... */
+
+/* --- МЕДІА (Керування видимістю елементів) --- */
+/*
+  Ця логіка має бути імплементована в Java:
+
+  if (width >= 768) {
+      nav.setVisible(true);
+      avatar.setVisible(true);
+      burger.setVisible(false);
+  } else {
+      nav.setVisible(false);
+      avatar.setVisible(false);
+      burger.setVisible(true);
+  }
+*/

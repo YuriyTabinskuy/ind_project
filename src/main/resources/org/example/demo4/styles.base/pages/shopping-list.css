@@ -1,0 +1,220 @@
+/* style/pages/shopping-list.css */
+
+/* --- Загальні стилі --- */
+/* body { background-color: var(--bg-color); } - Задається на рівні сцени */
+
+.title {
+    -fx-text-fill: -fx-main-text-color;
+    -fx-font-family: 'DM Sans';
+    -fx-font-size: 32px; /* Mobile */
+    -fx-font-weight: BOLD;
+    -fx-letter-spacing: -1.28px;
+    -fx-margin-top: 0;
+    -fx-margin-bottom: 40px;
+}
+
+.title-accent {
+    -fx-fill: -fx-accent-text-color;
+}
+
+.title-desktop {
+    -fx-font-size: 48px;
+    -fx-font-weight: BOLD;
+    -fx-letter-spacing: -1.92px;
+}
+
+.shopping-page {
+    -fx-padding: 40px 20px 20px 20px; /* Mobile */
+    -fx-alignment: TOP_LEFT;
+}
+
+.shopping-page-tablet {
+    -fx-padding: 40px 32px 40px 32px;
+}
+
+.shopping-page-desktop {
+    -fx-padding: 40px 24px 0 24px;
+}
+
+.book-list {
+    -fx-orientation: VERTICAL;
+    -fx-spacing: 20px;
+    -fx-margin-bottom: 40px;
+}
+
+/* --- Порожній список (Empty Bookshelf) --- */
+.emptyBookshelf {
+    -fx-alignment: CENTER;
+    -fx-pref-width: 265px; /* Mobile */
+    -fx-margin-top: 60px;
+    -fx-margin-left: AUTO;
+    -fx-margin-right: AUTO;
+}
+.emptyBookshelf-tablet {
+    -fx-margin-top: 80px;
+    -fx-pref-width: 349px;
+}
+
+.empty-message {
+    -fx-text-alignment: CENTER;
+    -fx-text-fill: -fx-subtitle-color;
+    -fx-font-family: 'DM Sans';
+    -fx-font-size: 14px; /* Mobile */
+    -fx-letter-spacing: -0.28px;
+    /* white-space: pre-wrap; (Для багаторядкового тексту) */
+}
+.empty-message-tablet {
+    -fx-font-size: 18px;
+    -fx-letter-spacing: -0.36px;
+}
+
+/* --- Картка книги у списку (Book Card) --- */
+.book-card {
+    -fx-position-relative: true; /* Імітація position: relative */
+    -fx-pref-width: 100%;
+    -fx-pref-height: 170px;
+    -fx-padding: 14px;
+    -fx-background-radius: 16px;
+    -fx-border-color: rgba(79, 46, 232, 0.4);
+    -fx-border-width: 2px;
+    -fx-background-color: -fx-card-color;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.25), 4, 0.0, 0, 4);
+    -fx-alignment: TOP_LEFT;
+    -fx-spacing: 14px;
+}
+.book-card-tablet {
+    -fx-padding: 24px;
+    -fx-pref-height: 213px;
+    -fx-spacing: 24px;
+}
+
+/* Зображення книги */
+.book-img {
+    -fx-pref-width: 100px; /* Mobile */
+    -fx-pref-height: 142px;
+    -fx-background-radius: 8px;
+}
+.book-img-tablet {
+    -fx-pref-width: 116px;
+    -fx-pref-height: 165px;
+}
+
+/* Контент (заголовок, опис, автор) */
+.book-text-content {
+    -fx-pref-width: 100%;
+    -fx-alignment: TOP_LEFT;
+    -fx-orientation: VERTICAL;
+    /* overflow: hidden; (Забезпечте обрізання в Java/FXML) */
+}
+
+.book-title {
+    -fx-margin-bottom: 4px;
+    /* max-width: calc(100% - 40px); (Складна логіка, краще в Java) */
+    -fx-text-fill: -fx-main-text-color;
+    -fx-font-size: 16px;
+    -fx-font-weight: BOLD;
+    -fx-letter-spacing: -0.64px;
+    -fx-text-transform: UPPERCASE;
+    /* overflow: hidden; white-space: nowrap; text-overflow: ellipsis; */
+}
+
+.book-category {
+    /* max-width: calc(100% - 40px); (Складна логіка, краще в Java) */
+    -fx-margin-bottom: 8px;
+    -fx-text-fill: -fx-subtitle-color;
+    -fx-font-family: 'DM Sans';
+    -fx-font-size: 12px;
+    -fx-letter-spacing: 0.36px;
+}
+
+.book-desc {
+    -fx-text-fill: -fx-main-text-color;
+    -fx-font-family: 'DM Sans';
+    -fx-font-size: 14px;
+    -fx-font-weight: NORMAL;
+    -fx-letter-spacing: -0.56px;
+    /* -webkit-line-clamp: 3; - Вимагає Java-логіки для обмеження тексту */
+}
+
+/* Копірайт та посилання на магазини */
+.book-copyright {
+    -fx-margin-top: AUTO;
+    -fx-alignment: BOTTOM_LEFT; /* Щоб автор був ліворуч, а посилання праворуч */
+    -fx-hgap: 10px; /* Додайте невеликий відступ, якщо це HBox */
+}
+.book-author {
+    -fx-text-fill: -fx-subtitle-color;
+    -fx-font-family: 'DM Sans';
+    -fx-font-size: 12px;
+    -fx-font-style: ITALIC;
+    -fx-font-weight: NORMAL;
+    -fx-letter-spacing: -0.48px;
+    -fx-alignment: CENTER_LEFT;
+}
+
+/* --- Посилання на магазини --- */
+.buy-links {
+    -fx-pref-height: 16px; /* Mobile */
+    -fx-alignment: CENTER_RIGHT;
+    -fx-spacing: 8px;
+}
+.buy-links-tablet {
+    -fx-pref-height: 30px;
+    -fx-spacing: 16px;
+}
+
+.amazon-book-buy-icon {
+    -fx-pref-width: 32px;
+    -fx-pref-height: 11px; /* Mobile */
+    -fx-fill: -fx-amazon-color; /* filter: var(--amazon-color); */
+}
+.book-buy-icon {
+    -fx-pref-height: 16px; /* Mobile */
+    -fx-pref-width: 16px;
+    -fx-fill: GRAY; /* filter: grayscale(100%); */
+}
+
+.amazon-book-buy-icon-tablet {
+    -fx-pref-width: 100%;
+    -fx-pref-height: 100%;
+}
+.book-buy-icon-tablet {
+    -fx-pref-width: 100%;
+    -fx-pref-height: 100%;
+}
+
+/* Ефекти ховеру для іконок (768px+) */
+.book-buy-icon:hover,
+.book-buy-icon:focused {
+    -fx-effect: dropshadow(three-pass-box, -fx-icon-shadow, 5, 0.0, 0, 0); /* імітація var(--icon-shadow) */
+}
+.amazon-book-buy-icon:hover,
+.amazon-book-buy-icon:focused {
+    -fx-effect: dropshadow(three-pass-box, -fx-icon-shadow, 5, 0.0, 0, 0);
+}
+
+/* --- Кнопка видалення --- */
+.book-delete-btn {
+    /* position: absolute; top: 14px; right: 14px; */
+    /* Використовуйте AnchorPane.topAnchor="14" AnchorPane.rightAnchor="14" */
+    -fx-cursor: HAND;
+    -fx-alignment: CENTER;
+    -fx-background-color: -fx-accent-text-color; /* $accent-text-color */
+    -fx-padding: 6px;
+    -fx-border-radius: 50%;
+    -fx-pref-width: 28px;
+    -fx-pref-height: 28px;
+    -fx-border-color: rgba(0, 0, 0, 0.1);
+    -fx-border-width: 1px;
+}
+.book-delete-btn-tablet {
+    -fx-padding: 8px;
+    -fx-pref-width: 34px;
+    -fx-pref-height: 34px;
+    /* top: 24px; right: 24px; */
+}
+.book-delete-icon {
+    -fx-pref-width: 16px;
+    -fx-pref-height: 16px;
+    -fx-fill: WHITE; /* Припускаємо, що іконка біла */
+}

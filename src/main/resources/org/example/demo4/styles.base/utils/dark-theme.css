@@ -1,0 +1,45 @@
+/* Файл: dark-theme.css */
+
+/* Встановлюємо основні кольори для темної теми */
+.root {
+    /* Кольори фону */
+    -fx-base: #333333;          /* Основний колір фону (темний) */
+    -fx-background: #1e1e1e;    /* Фон для контейнерів (ще темніший) */
+
+    /* Кольори тексту та елементів */
+    -fx-text-fill: #cccccc;     /* Світлий текст */
+    -fx-control-inner-background: #444444; /* Фон полів введення */
+    -fx-selection-bar: #555555;            /* Колір виділення */
+
+    /* Кольори кнопок */
+    -fx-dark-text-color: #cccccc; /* Використовуємо світлий текст на темних кнопках */
+}
+
+/* Перевизначення для VBox/HBox/Pane */
+.pane, .vbox, .hbox {
+    -fx-background-color: -fx-background;
+}
+
+/* Стиль для Label */
+.label {
+    -fx-text-fill: -fx-text-fill;
+}
+
+/* Стиль для Button */
+.button {
+    -fx-background-color: #555555;
+    -fx-text-fill: white;
+    -fx-border-color: #666666;
+    -fx-border-radius: 3;
+}
+
+.button:hover {
+    -fx-background-color: #666666;
+}
+
+/* Стиль для TextField/TextArea */
+.text-field, .text-area {
+    -fx-background-color: #444444;
+    -fx-text-fill: #ffffff;
+    -fx-border-color: #555555;
+}

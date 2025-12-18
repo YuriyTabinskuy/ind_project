@@ -1,0 +1,64 @@
+/* style/utils/variables.css */
+
+/* --- Базові CSS Properties (Змінні) --- */
+/* Загальні константи, що не залежать від теми */
+:root {
+    /* basic */
+    -fx-black: #000000;
+    -fx-white: #ffffff;
+    /* accent */
+    -fx-main-accent-color: #4f2ee8; /* $main-accent-color */
+    -fx-secondary-accent-color: #eac645; /* $secondary-accent-color */
+    -fx-accent-text-color: #4f2ee8; /* $accent-text-color */
+    -fx-black-accent-color: #111111; /* $black-accent-color */
+
+    /* transition */
+    /* Використовуйте FX Transitions або Time для плавності */
+    -fx-transition-duration: 350ms;
+    -fx-transition-timing: ease-in-out;
+}
+
+/* --- LIGHT THEME (Дефолтні значення) --- */
+.light-theme {
+    /* Text */
+    -fx-accent-color: #4f2ee8;
+    -fx-header-color-text: #aaa;
+    -fx-main-text-color: #111111;
+    -fx-secondary-text-color: #11111199;
+    -fx-subtitle-color: #b4afaf;
+    -fx-congrats-text-color: #11111180;
+    /* Background */
+    -fx-bg-color: #f6f6f6;
+    /* Card/Modal */
+    -fx-backdrop-color: #f6f6f6; /* --backdrop */
+    -fx-card-color: #fff;
+    /* Modal Specific */
+    -fx-modal-outline: #111111;
+    -fx-sign-refs: #11111180;
+    /* Filters/Effects (Filter адаптується через JavaFX Effects) */
+    -fx-amazon-color: #000000; /* У Light mode він чорний, але має бути фільтр grayscale(100%) */
+    -fx-icon-shadow: rgba(0, 0, 0, 0.15); /* Drop shadow color */
+}
+
+/* --- DARK THEME (Перевизначення) --- */
+/* Цей клас застосовуватиметься до кореневого елемента сцени (Scene) */
+.dark-theme {
+    /* Text */
+    -fx-accent-color: #eac645;
+    -fx-header-color-text: #fff;
+    -fx-main-text-color: #ffffff;
+    -fx-secondary-text-color: #ffffff99;
+    -fx-subtitle-color: #b4afaf;
+    -fx-congrats-text-color: #ffffff80;
+    /* Background */
+    -fx-bg-color: #202024;
+    /* Card/Modal */
+    -fx-backdrop-color: #202024; /* --backdrop */
+    -fx-card-color: #111;
+    /* Modal Specific */
+    -fx-modal-outline: #f6f6f6;
+    -fx-sign-refs: #F6F6F680;
+    /* Filters/Effects (Filter адаптується через JavaFX Effects) */
+    -fx-amazon-color: #ffffff; /* У Dark mode він білий (brightness(0) invert(1)) */
+    -fx-icon-shadow: rgba(255, 255, 255, 1.0); /* Drop shadow color */
+}

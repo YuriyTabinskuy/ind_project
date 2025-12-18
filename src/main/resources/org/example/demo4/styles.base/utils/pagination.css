@@ -1,0 +1,63 @@
+/* style/utils/pagination.css */
+/* Примітка: TUI Pagination - це JS бібліотека. Стилі адаптуються для кастомної JavaFX пагінації. */
+
+.tui-pagination {
+    -fx-alignment: CENTER;
+    -fx-spacing: 10px; /* gap: 10px */
+    -fx-padding-bottom: 40px;
+}
+.tui-pagination-mobile-spacing {
+    -fx-spacing: 0px; /* max-width: 375px */
+}
+
+.tui-prev {
+    -fx-margin-right: 14px; /* Default/Desktop */
+}
+.tui-prev-mobile {
+    -fx-margin-right: 2px;
+}
+
+.tui-next {
+    -fx-margin-left: 14px; /* Default/Desktop */
+}
+.tui-next-mobile {
+    -fx-margin-left: 2px;
+}
+
+.tui-page-btn {
+    -fx-alignment: CENTER;
+    -fx-font-family: 'DM Sans';
+    -fx-font-size: 18px;
+    -fx-font-weight: BOLD;
+    -fx-background-color: transparent;
+    -fx-text-fill: -fx-main-text-color;
+    -fx-pref-width: 44px; /* Default/Desktop */
+    -fx-pref-height: 44px;
+    -fx-background-radius: 50%;
+    -fx-border-color: -fx-main-text-color;
+    -fx-border-width: 1px;
+}
+.tui-page-btn-mobile {
+    -fx-pref-width: 38px;
+    -fx-pref-height: 38px;
+}
+
+.tui-page-btn:hover,
+.tui-page-btn:focused {
+    -fx-text-fill: -fx-card-color;
+    -fx-background-color: -fx-main-text-color;
+}
+
+.tui-is-selected {
+    -fx-text-fill: -fx-white;
+    -fx-background-color: -fx-black;
+}
+
+.tui-active {
+    -fx-background-color: -fx-secondary-accent-color; /* #eac645 */
+}
+
+.tui-is-disabled {
+    -fx-background-color: -fx-black;
+    -fx-opacity: 0.5; /* Для візуального відключення */
+}

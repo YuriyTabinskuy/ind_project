@@ -1,0 +1,157 @@
+/* ========================================================================= */
+/* --- СТИЛІ ДЛЯ HEADER.CSS --- */
+
+.header {
+    -fx-border-radius: 0 0 8px 8px;
+    -fx-border-color: -fx-main-text-color;
+    -fx-border-width: 1.5px;
+    -fx-background-color: -fx-card-color;
+}
+
+.header-container {
+    -fx-padding: 18px;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.header__logo-list {
+    -fx-alignment: CENTER_LEFT;
+}
+
+.header__logo {
+    -fx-cursor: HAND;
+    -fx-padding: 0 8px 0 0;
+}
+
+.header__logo-name {
+    -fx-cursor: HAND;
+}
+
+/* --- СТИЛІ ПЕРЕМИКАЧА ТЕМИ (Theme Switcher) --- */
+.header__theme-switcher {
+    -fx-padding: 0;
+}
+
+.header__wrapper-switcher {
+    -fx-margin: 0 14px 0 auto;
+    -fx-pref-height: 24px;
+    -fx-pref-width: 40px;
+}
+
+.header__theme-round-button {
+    -fx-translate-x: 1px;
+    -fx-translate-y: 1px;
+    -fx-pref-width: 20px;
+    -fx-pref-height: 20px;
+}
+
+.bias-btn {
+    -fx-translate-x: 21px;
+}
+/* --- СТИЛІ БУРГЕРА ТА ЗАКРИТТЯ --- */
+
+.header_wrapper-burger-close {
+    -fx-pref-width: 28px;
+    -fx-pref-height: 28px;
+}
+
+.header__burger,
+.header__modal-close {
+    -fx-pref-width: 28px;
+    -fx-pref-height: 28px;
+    -fx-cursor: HAND;
+    -fx-fill: -fx-main-text-color;
+}
+
+.header__burger:hover,
+.header__burger:focused,
+.header__modal-close:hover,
+.header__modal-close:focused {
+    -fx-fill: -fx-accent-color;
+}
+
+.header__modal-close {
+    -fx-visible: false; /* display: none */
+}
+
+/* --- СТИЛІ МОДАЛЬНОГО МЕНЮ --- */
+
+.header__modal {
+    -fx-visible: false;
+    -fx-background-color: -fx-dark-color;
+    -fx-pref-width: 100%;
+    -fx-pref-height: 100%;
+}
+
+.modal__user-name {
+    -fx-text-fill: #fff;
+    -fx-font-size: 22px;
+    -fx-font-weight: BOLD;
+    -fx-letter-spacing: -0.44px;
+    -fx-margin-left: 9px;
+}
+
+.modal__sign-up-btn {
+    -fx-background-color: -fx-dark-color;
+    -fx-border-radius: 18px;
+    -fx-border-color: -fx-main-text-color;
+    -fx-border-width: 1.5px;
+    -fx-text-fill: #fff;
+    -fx-font-size: 14px;
+    -fx-font-weight: BOLD;
+    -fx-pref-width: 184px;
+    -fx-pref-height: 48px;
+}
+
+.header__modal-menu-link {
+    -fx-text-fill: #fff;
+    -fx-font-size: 14px;
+    -fx-font-weight: BOLD;
+    -fx-padding: 8px 16px;
+    -fx-background-color: transparent;
+    -fx-background-radius: 36px;
+}
+
+.header__modal-menu-link:hover,
+.header__modal-menu-link:focused {
+    -fx-background-color: -fx-accent-color;
+    -fx-text-fill: -fx-main-text-color;
+}
+
+.header__modal-menu-img {
+    -fx-pref-width: 20px;
+    -fx-pref-height: 20px;
+    -fx-fill: #fff;
+    -fx-margin-left: 4px;
+}
+
+.header__modal-menu-link:hover .header__modal-menu-img {
+    -fx-fill: -fx-main-text-color;
+}
+
+.header__modal-menu-logout {
+    -fx-background-color: #fff;
+    -fx-border-radius: 18px;
+    -fx-border-color: -fx-main-text-color;
+    -fx-border-width: 1.5px;
+    -fx-text-fill: -fx-main-text-color;
+    -fx-font-size: 14px;
+    -fx-font-weight: BOLD;
+    -fx-pref-width: 118px;
+    -fx-pref-height: 48px;
+}
+
+/* --- СТИЛІ НАВІГАЦІЇ (десктоп) --- */
+
+.header__nav-link {
+    -fx-background-color: transparent;
+    -fx-text-fill: -fx-main-text-color;
+    -fx-font-size: 14px;
+    -fx-font-weight: BOLD;
+    -fx-padding: 7px 16px;
+    -fx-background-radius: 36px;
+}
+
+.header__nav-link:hover,
+.header__nav-link:focused {
+    -fx-background-color: -fx-accent-color;
+}

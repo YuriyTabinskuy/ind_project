@@ -1,0 +1,46 @@
+/* style/utils/footer.css */
+
+.footer {
+    -fx-pref-height: 64px; /* Default/Desktop */
+    -fx-border-color: -fx-main-text-color;
+    -fx-border-width: 1.5px;
+    -fx-background-radius: 8px 8px 0px 0px;
+    -fx-alignment: CENTER; /* justify-content: center; align-content: center; */
+}
+.footer-mobile {
+    -fx-pref-height: 74px; /* Mobile override */
+}
+
+.wrapper__logo {
+    -fx-alignment: CENTER;
+    -fx-pref-width: 100%; /* For mobile display: block */
+}
+
+/* Логотипи соцмереж */
+.footer-logo-list {
+    -fx-alignment: CENTER;
+    /* display: none; для max-width: 767px - реалізується через JavaFX visibility/managed */
+}
+.logo-link {
+    -fx-alignment: CENTER;
+    -fx-spacing: 16px; /* gap: 16px */
+}
+
+.footer-link {
+    -fx-pref-width: 40px;
+    -fx-pref-height: 40px;
+    -fx-background-radius: 50%;
+    -fx-alignment: CENTER;
+    -fx-cursor: HAND;
+    /* transition: background-color $transition; (Реалізується через FX Transition) */
+}
+.footer-link:hover {
+    -fx-border-color: black;
+    -fx-border-width: 1.5px;
+    -fx-background-color: -fx-secondary-accent-color; /* #eac645 */
+}
+.footer-logo {
+    -fx-fill: black;
+    -fx-pref-width: 24px;
+    -fx-pref-height: 24px;
+}

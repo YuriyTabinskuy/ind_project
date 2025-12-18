@@ -1,0 +1,19 @@
+/* style/base/reset.css */
+
+/* Скидання загальних відступів */
+.root {
+    -fx-padding: 0;
+    -fx-margin: 0;
+}
+
+/* Скидання стилів для тексту */
+.label, .text, .button {
+    -fx-font-family: "DM Sans", sans-serif; /* Використовуйте шрифт, який ви плануєте включити */
+}
+
+/* Скидання стилів для списків (VBox/HBox як заміна ul/li) */
+.list-view, .list-cell {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+    -fx-cell-size: 0;
+}
